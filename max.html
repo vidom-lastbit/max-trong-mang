@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="number">
+    <button id="add">Add</button>
+    <button id="reverse">Reverse</button>
+    <button id="display">Display</button>
+    <input type="search" id="search">
+    <button id="find">Find</button>
+    <button id="max">Max</button>
+    <div id="show"></div>
+    <script>
+    let array = [];
+
+    document.getElementById("add").addEventListener("click", function(){
+        let value = document.getElementById("number").value;
+        if(value !== ""){
+            array.push(Number(value));
+            document.getElementById("number").value = "";
+            alert("Bạn đã nhập phần tử: " + value);
+        }
+    });
+
+    document.getElementById("reverse").addEventListener("click", function(){
+        let first = 0;
+        let last = array.length - 1;
+        while (first < last) {
+            let b = array[first];
+            array[first] = array[last];
+            array[last] = b;
+            first++;
+            last--;
+        }
+        alert("Mảng đã được đảo ngược!");
+    });
+
+    document.getElementById("display").addEventListener("click", function(){
+        let output = "";
+        array.forEach((el, index) => {
+            output += `Phần tử ${index} có giá trị ${el}<br/>`;
+        });
+        document.getElementById("show").innerHTML = output;
+    });
+
+    document.getElementById("find").addEventListener("click", function(){
+        let value = document.getElementById("search").value;
+        let index = -1;
+        for (let i = 0; i < array.length; i++) {
+            if (array[i] == Number(value)) {
+                index = i;
+                break;
+            }
+        }
+        if(index > -1){
+            alert("Phần tử " + value + " được tìm thấy tại vị trí " + index);
+        } else {
+            alert("Không tìm thấy phần tử " + value + " trong mảng");
+        }
+    });
+
+    document.getElementById("max").addEventListener("click", function(){
+        if(array.length === 0){
+            alert("Mảng chưa có phần tử nào để tìm max");
+            return;
+        }
+        let max = array[0];
+        let index = 0;
+        for (let i = 1; i < array.length; i++) {
+            if (array[i] > max) {
+                max = array[i];
+                index = i;
+            }
+        }
+        alert("Giá trị lớn nhất là: " + max + " tại vị trí " + index);
+    });
+</script>
+</body>
+</html>
